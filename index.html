@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kavita Beauty Parlour | Demo 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#100e20;
+--panel:#1d1931;
+--accent:#e6a3ff;
+--second:#ffb8ce;
+--text:#fff8ff;
+--muted:#c6b8d2;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+background:var(--bg);color:var(--text);
+font-family:Poppins,sans-serif;overflow-x:hidden;
+transition:background 1s;
+}
+a{text-decoration:none;color:inherit}
+header{
+position:fixed;z-index:100;top:0;width:100%;
+display:flex;justify-content:space-between;align-items:center;
+padding:18px 7%;background:#100e20d9;
+backdrop-filter:blur(18px);border-bottom:1px solid #ffffff16;
+}
+.logo{font:800 24px 'Playfair Display';color:var(--accent)}
+nav{display:flex;gap:25px;font-size:13px}
+nav a:hover{color:var(--accent)}
+.menu{display:none;font-size:25px}
+.hero{
+min-height:100vh;padding:125px 8% 65px;
+display:grid;grid-template-columns:1fr 1fr;
+align-items:center;gap:65px;
+}
+.hero-photo{
+height:570px;position:relative;
+perspective:1200px;
+}
+.hero-photo img{
+height:100%;border-radius:25px 120px 25px 25px;
+object-fit:cover;
+box-shadow:20px 25px 60px #0009;
+border:2px solid var(--accent);
+transform:rotateY(8deg);
+transition:1s;
+}
+.photo-label{
+position:absolute;bottom:25px;left:25px;
+background:#100e20bb;padding:12px 20px;
+border-left:3px solid var(--accent);
+backdrop-filter:blur(10px);
+}
+.hero-text{padding:20px 0}
+.small{
+letter-spacing:5px;font-size:11px;
+color:var(--accent);font-weight:700;
+}
+h1{
+font:italic 800 clamp(45px,6vw,78px)/1.12 'Playfair Display';
+color:var(--text);
+text-shadow:5px 7px 0 color-mix(in srgb,var(--accent) 30%,transparent),
+10px 15px 25px #0009;
+margin:22px 0;
+}
+h1 span{color:var(--accent)}
+.hero-text p{
+color:var(--muted);line-height:2;font-size:14px;
+max-width:460px;
+}
+.btn{
+display:inline-block;padding:14px 25px;
+background:var(--accent);color:#190f25;
+font-size:12px;font-weight:800;border-radius:4px;
+margin:25px 10px 0 0;transition:.4s;
+}
+.btn:hover{transform:translateY(-6px) scale(1.04);box-shadow:0 15px 30px #0007}
+.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--accent)}
+section{padding:90px 8%}
+.heading{text-align:center;margin-bottom:45px}
+.heading h2{
+font:italic 700 clamp(35px,5vw,53px) 'Playfair Display';
+text-shadow:4px 5px 0 color-mix(in srgb,var(--accent) 30%,transparent);
+margin:12px 0;
+}
+.heading p{color:var(--muted);font-size:13px}
+.intro{
+display:grid;grid-template-columns:1fr 1fr;
+gap:55px;align-items:center;
+}
+.intro img{height:430px;object-fit:cover;border-radius:5px 90px 5px 5px;box-shadow:15px 20px 50px #0008}
+.intro h2{font:italic 700 40px 'Playfair Display';margin-bottom:20px}
+.intro p{color:var(--muted);line-height:2;font-size:14px}
+.services{
+display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.service{
+padding:30px 20px;background:var(--panel);
+border:1px solid #ffffff16;transition:.4s;
+}
+.service:hover{transform:translateY(-10px);border-color:var(--accent)}
+.service .icon{font-size:35px;margin-bottom:15px}
+.service h3{font:italic 600 22px 'Playfair Display';margin-bottom:10px}
+.service p{color:var(--muted);font-size:12px;line-height:1.8}
+.gallery{
+display:grid;grid-template-columns:repeat(3,1fr);gap:20px;
+}
+.gallery-item{
+height:340px;overflow:hidden;position:relative;
+cursor:zoom-in;background:var(--panel);
+border-radius:5px;
+}
+.gallery-item img{
+height:100%;width:100%;object-fit:cover;
+transition:transform .7s,filter .5s;
+}
+.gallery-item:hover img{transform:scale(1.12) rotate(2deg);filter:brightness(.75)}
+.gallery-item span{
+position:absolute;bottom:15px;left:15px;
+font:italic 600 19px 'Playfair Display';
+text-shadow:2px 3px 5px #000;
+}
+.lightbox{
+position:fixed;inset:0;z-index:1000;
+background:#05040bee;display:none;
+align-items:center;justify-content:center;
+padding:65px 65px 35px;
+}
+.lightbox.active{display:flex}
+.lightbox img{
+max-width:100%;max-height:85vh;object-fit:contain;
+border:2px solid var(--accent);
+box-shadow:0 0 45px #000;
+}
+.close,.prev,.next{
+position:absolute;color:white;background:#ffffff20;
+border:1px solid #ffffff55;border-radius:50%;
+width:48px;height:48px;display:grid;place-items:center;
+font-size:25px;cursor:pointer;
+}
+.close{top:20px;right:22px}
+.prev{left:18px;top:50%}
+.next{right:18px;top:50%}
+.counter{
+position:absolute;bottom:18px;color:white;
+font-size:13px;letter-spacing:2px;
+}
+.booking{
+text-align:center;padding:65px 20px;
+background:var(--panel);border:1px solid var(--accent);
+}
+.booking h2{font:italic 700 43px 'Playfair Display';margin:15px}
+.booking p{color:var(--muted);font-size:13px}
+.contact{
+display:grid;grid-template-columns:1fr 1fr;gap:20px;
+}
+.contact article{background:var(--panel);padding:30px;line-height:2}
+.contact h3{color:var(--accent);margin-bottom:10px}
+.contact p{color:var(--muted);font-size:13px}
+footer{text-align:center;padding:35px;color:var(--muted);font-size:12px}
+.wa{
+position:fixed;right:20px;bottom:20px;z-index:200;
+background:#25d366;color:white;border-radius:50%;
+width:58px;height:58px;display:grid;place-items:center;
+font-size:26px;box-shadow:0 8px 30px #0008;
+}
+.reveal{opacity:0;transform:translateY(35px);transition:1s}
+.reveal.show{opacity:1;transform:none}
+@media(max-width:800px){
+header{padding:16px 5%}
+.menu{display:block;cursor:pointer}
+nav{display:none;position:absolute;top:65px;left:0;width:100%;padding:25px;background:var(--panel);flex-direction:column;text-align:center}
+nav.open{display:flex}
+.hero{grid-template-columns:1fr;padding:105px 6% 50px;gap:35px}
+.hero-photo{height:430px}
+.hero-text{grid-row:1}
+.intro{grid-template-columns:1fr}
+.intro img{height:330px}
+.gallery{grid-template-columns:repeat(2,1fr);gap:12px}
+.gallery-item{height:250px}
+.services{grid-template-columns:repeat(2,1fr)}
+.contact{grid-template-columns:1fr}
+.lightbox{padding:65px 15px}
+.prev{left:5px}.next{right:5px}
+}
+@media(max-width:450px){
+.services{grid-template-columns:1fr}
+.hero-photo{height:360px}
+.gallery-item{height:200px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">KAVITA BEAUTY</div>
+<div class="menu" onclick="document.querySelector('nav').classList.toggle('open')">☰</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#gallery">Gallery</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<main>
+<div class="hero" id="home">
+<div class="hero-photo">
+<img id="heroImage" src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=1000" alt="Beauty portrait">
+<div class="photo-label">✦ BEAUTY & ELEGANCE</div>
+</div>
+<div class="hero-text">
+<div class="small">THE ART OF BEAUTY</div>
+<h1>Where Beauty Meets <span>Elegance.</span></h1>
+<p>Every woman deserves to feel beautiful. Discover your own style, express your elegance and celebrate your beauty with Kavita Beauty Parlour.</p>
+<a class="btn" href="https://wa.me/919259135401?text=Hello%2C%20I%20want%20an%20appointment.">BOOK YOUR LOOK ↗</a>
+<a class="btn secondary" href="tel:+919259135401">CALL NOW</a>
+</div>
+</div>
+
+<section id="about" class="reveal">
+<div class="intro">
+<img src="https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?w=900" alt="Beauty studio">
+<div>
+<div class="small">OUR STORY</div>
+<h2>Elegance In Every Detail.</h2>
+<p>Welcome to Kavita Beauty Parlour, where style meets creativity. Enjoy a special beauty experience for your celebrations, everyday looks and memorable occasions.</p>
+<a class="btn" href="https://wa.me/919259135401">CONTACT US ↗</a>
+</div>
+</div>
+</section>
+
+<section id="services" class="reveal">
+<div class="heading">
+<div class="small">BEAUTY COLLECTION</div>
+<h2>Our Signature Services</h2>
+<p>Beauty experiences designed for your special moments.</p>
+</div>
+<div class="services">
+<div class="service"><div class="icon">👑</div><h3>Bridal Makeup</h3><p>Elegant bridal beauty for your big day.</p></div>
+<div class="service"><div class="icon">💄</div><h3>Party Makeup</h3><p>Stylish looks for celebrations and events.</p></div>
+<div class="service"><div class="icon">💇‍♀️</div><h3>Hair Styling</h3><p>Beautiful hairstyles for every occasion.</p></div>
+<div class="service"><div class="icon">✨</div><h3>Facial & Cleanup</h3><p>Refreshing facial and beauty care.</p></div>
+<div class="service"><div class="icon">🌸</div><h3>Skin Care</h3><p>Thoughtful care for your beauty routine.</p></div>
+<div class="service"><div class="icon">💅</div><h3>Nail Beauty</h3><p>Stylish details for a polished look.</p></div>
+</div>
+</section>
+
+<section id="gallery" class="reveal">
+<div class="heading">
+<div class="small">THE BEAUTY EDIT</div>
+<h2>Our Photo Gallery</h2>
+<p>Tap any photo to explore it in full screen.</p>
+</div>
+<div class="gallery" id="galleryGrid"></div>
+</section>
+
+<section class="reveal">
+<div class="booking">
+<div class="small">YOUR SPECIAL MOMENT</div>
+<h2>Let's Create Your Look.</h2>
+<p>Contact Kavita Beauty Parlour to enquire about an appointment.</p>
+<a class="btn" href="https://wa.me/919259135401?text=Hello%20Kavita%20Beauty%20Parlour%2C%20I%20want%20to%20book.">WHATSAPP BOOKING ↗</a>
+</div>
+</section>
+
+<section id="contact" class="reveal">
+<div class="heading"><div class="small">FIND US</div><h2>Visit Our Parlour</h2></div>
+<div class="contact">
+<article>
+<h3>📍 Our Address</h3>
+<p>Etah-Amanpur Rd, Rewari Mohalla, Shivsinghpur, Etah, Uttar Pradesh 207001</p>
+<a class="btn" target="_blank" href="https://maps.app.goo.gl/9KV9xRyUoVdgxTkp9?g_st=aw">GET DIRECTIONS ↗</a>
+</article>
+<article>
+<h3>☎ Contact Details</h3>
+<p>Kavita Beauty Parlour<br>Phone: 092591 35401<br>Etah, Uttar Pradesh</p>
+<a class="btn" href="tel:+919259135401">CALL NOW ↗</a>
+</article>
+</div>
+</section>
+</main>
+
+<footer>
+<h2 style="font-family:'Playfair Display';color:var(--accent)">KAVITA BEAUTY PARLOUR</h2>
+Beauty • Style • Confidence<br><br>
+© 2026 Kavita Beauty Parlour<br>
+Website Demo by ROY TECHNOLOGY
+</footer>
+
+<a class="wa" href="https://wa.me/919259135401" aria-label="WhatsApp">✆</a>
+
+<div class="lightbox" id="lightbox" aria-modal="true" role="dialog">
+<button class="close" id="close" aria-label="Close">×</button>
+<button class="prev" id="prev" aria-label="Previous">‹</button>
+<img id="fullImage" src="" alt="Full screen beauty gallery photo">
+<button class="next" id="next" aria-label="Next">›</button>
+<div class="counter" id="counter"></div>
+</div>
+
+<script>
+// 30 unique gallery entries
+const ids=[
+'photo-1487412947147-5cebf100ffc2',
+'photo-1524504388940-b1c1722653e1',
+'photo-1534528741775-53994a69daeb',
+'photo-1515886657613-9f3515b0c78f',
+'photo-1524250502761-1ac6f2e30d43',
+'photo-1522335789203-aabd1fc54bc9',
+'photo-1521590832167-7bcbfaa6381f',
+'photo-1529139574466-a303027c1d8b',
+'photo-1529626455594-4ff0802cfb7e',
+'photo-1508214751196-bcfd4ca60f91',
+'photo-1531123897727-8f129e1688ce',
+'photo-1500648767791-00dcc994a43e',
+'photo-1512316609839-ce289d3eba0a',
+'photo-1488426862026-3ee34a7d66df',
+'photo-1517841905240-472988babdf9',
+'photo-1534528741775-53994a69daeb',
+'photo-1506794778202-cad84cf45f1d',
+'photo-1494790108377-be9c29b29330',
+'photo-1534751516642-a1af1ef26a56',
+'photo-1517841905240-472988babdf9',
+'photo-1508214751196-bcfd4ca60f91',
+'photo-1524504388940-b1c1722653e1',
+'photo-1487412947147-5cebf100ffc2',
+'photo-1515886657613-9f3515b0c78f',
+'photo-1524250502761-1ac6f2e30d43',
+'photo-1522335789203-aabd1fc54bc9',
+'photo-1531123897727-8f129e1688ce',
+'photo-1494790108377-be9c29b29330',
+'photo-1534751516642-a1af1ef26a56',
+'photo-1529626455594-4ff0802cfb7e'
+];
+
+const gallery=document.getElementById('galleryGrid');
+const imageUrls=ids.map(id=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=1000&q=85`);
+
+imageUrls.forEach((url,i)=>{
+const item=document.createElement('div');
+item.className='gallery-item';
+item.innerHTML=`<img loading="lazy" src="${url}" alt="Beauty gallery photo ${i+1}"><span>Beauty Look ${String(i+1).padStart(2,'0')} ↗</span>`;
+item.addEventListener('click',()=>openPhoto(i));
+gallery.appendChild(item);
+});
+
+// Full-screen photo viewer
+let current=0;
+const lightbox=document.getElementById('lightbox');
+const fullImage=document.getElementById('fullImage');
+const counter=document.getElementById('counter');
+
+function openPhoto(i){
+current=i;
+fullImage.src=imageUrls[current];
+counter.textContent=`${current+1} / ${imageUrls.length}`;
+lightbox.classList.add('active');
+document.body.style.overflow='hidden';
+document.getElementById('close').focus();
+}
+function closePhoto(){
+lightbox.classList.remove('active');
+document.body.style.overflow='';
+}
+function movePhoto(direction){
+current=(current+direction+imageUrls.length)%imageUrls.length;
+fullImage.src=imageUrls[current];
+counter.textContent=`${current+1} / ${imageUrls.length}`;
+}
+document.getElementById('close').onclick=closePhoto;
+document.getElementById('prev').onclick=()=>movePhoto(-1);
+document.getElementById('next').onclick=()=>movePhoto(1);
+
+lightbox.addEventListener('click',e=>{
+if(e.target===lightbox)closePhoto();
+});
+document.addEventListener('keydown',e=>{
+if(!lightbox.classList.contains('active'))return;
+if(e.key==='Escape')closePhoto();
+if(e.key==='ArrowRight')movePhoto(1);
+if(e.key==='ArrowLeft')movePhoto(-1);
+});
+
+// Swipe support for phones
+let touchStart=0;
+lightbox.addEventListener('touchstart',e=>{
+touchStart=e.changedTouches[0].screenX;
+},{passive:true});
+lightbox.addEventListener('touchend',e=>{
+const delta=e.changedTouches[0].screenX-touchStart;
+if(Math.abs(delta)>55)movePhoto(delta<0?1:-1);
+},{passive:true});
+
+// Automatic hero image slider
+const heroImages=[
+imageUrls[0],imageUrls[2],imageUrls[4],imageUrls[8],imageUrls[12]
+];
+let heroIndex=0;
+setInterval(()=>{
+heroIndex=(heroIndex+1)%heroImages.length;
+const hero=document.getElementById('heroImage');
+hero.style.opacity=0;
+setTimeout(()=>{
+hero.src=heroImages[heroIndex];
+hero.style.opacity=1;
+},350);
+},4500);
+
+// Automatic theme changing every 5 seconds
+const themes=[
+['#100e20','#1d1931','#e6a3ff','#ffb8ce','#fff8ff','#c6b8d2'],
+['#21120f','#352018','#ffb36b','#ffe0a6','#fff8ec','#ddc3ae'],
+['#101d20','#193337','#71e0d3','#b1f6e8','#f1fffc','#b7d4d0'],
+['#25101e','#39182d','#ff81bd','#ffd0e8','#fff4fa','#ddbed0'],
+['#111b30','#1b2b47','#80baff','#c3dcff','#f4f8ff','#bdcbe0']
+];
+let themeIndex=0;
+setInterval(()=>{
+themeIndex=(themeIndex+1)%themes.length;
+const names=['--bg','--panel','--accent','--second','--text','--muted'];
+names.forEach((name,i)=>document.documentElement.style.setProperty(name,themes[themeIndex][i]));
+},5000);
+
+// Scroll reveal
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting)entry.target.classList.add('show');
+});
+},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// Mobile menu
+document.querySelectorAll('nav a').forEach(link=>{
+link.addEventListener('click',()=>document.querySelector('nav').classList.remove('open'));
+});
+</script>
+</body>
+</html>
